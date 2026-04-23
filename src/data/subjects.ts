@@ -1,5 +1,6 @@
 import hcmData from "@/src/data/hcm.json";
 import vnrData from "@/src/data/vnr.json";
+import vnrPtData from "@/src/data/vnr_pt.json";
 import type { Question, SubjectId, SubjectQuiz } from "@/src/types/quiz";
 
 const stripNoise = (value: string) =>
@@ -60,5 +61,11 @@ export const SUBJECTS: Record<SubjectId, SubjectQuiz> = {
     name: "VNR",
     description: "Môn Lịch sử Đảng Cộng sản Việt Nam",
     questions: toValidQuestions(vnrData as unknown[]),
+  },
+  VNR_PT: {
+    id: "VNR_PT",
+    name: "VNR PT",
+    description: "VNR202 — 200 câu trắc nghiệm (đại học không chuyên)",
+    questions: toValidQuestions(vnrPtData as unknown[]),
   },
 };

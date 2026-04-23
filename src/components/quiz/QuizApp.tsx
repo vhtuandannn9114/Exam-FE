@@ -18,18 +18,27 @@ type PersistedState = {
 const getStorageKey = (subjectId: SubjectId) => `${STORAGE_PREFIX}-${subjectId}`;
 
 const subjectList = Object.values(SUBJECTS);
+const subjectIds = Object.keys(SUBJECTS) as SubjectId[];
 const emptyState: PersistedState = {
   currentIndex: 0,
   answers: {},
   finished: false,
 };
 
+const createEmptyProgressMap = (): Record<SubjectId, PersistedState> =>
+  subjectIds.reduce(
+    (acc, id) => {
+      acc[id] = { ...emptyState };
+      return acc;
+    },
+    {} as Record<SubjectId, PersistedState>,
+  );
+
 export function QuizApp() {
   const [subjectId, setSubjectId] = useState<SubjectId>("HCM");
-  const [progressMap, setProgressMap] = useState<Record<SubjectId, PersistedState>>({
-    HCM: { ...emptyState },
-    VNR: { ...emptyState },
-  });
+  const [progressMap, setProgressMap] = useState<Record<SubjectId, PersistedState>>(
+    createEmptyProgressMap,
+  );
   const [isHydrated, setIsHydrated] = useState(false);
 
   const currentSubject: SubjectQuiz = SUBJECTS[subjectId];
@@ -61,10 +70,15 @@ export function QuizApp() {
       }
     };
 
-    setProgressMap({
-      HCM: buildState("HCM"),
-      VNR: buildState("VNR"),
-    });
+    setProgressMap(
+      subjectIds.reduce(
+        (acc, id) => {
+          acc[id] = buildState(id);
+          return acc;
+        },
+        {} as Record<SubjectId, PersistedState>,
+      ),
+    );
     setIsHydrated(true);
   }, []);
 
@@ -72,7 +86,7 @@ export function QuizApp() {
     if (typeof window === "undefined" || !isHydrated) {
       return;
     }
-    (["HCM", "VNR"] as SubjectId[]).forEach((id) => {
+    subjectIds.forEach((id) => {
       localStorage.setItem(getStorageKey(id), JSON.stringify(progressMap[id]));
     });
   }, [progressMap, isHydrated]);

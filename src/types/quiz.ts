@@ -1,4 +1,4 @@
-export type SubjectId = "HCM" | "VNR";
+export type SubjectId = "HCM" | "VNR" | "VNR_PT";
 
 export type Option = {
   id: "A" | "B" | "C" | "D";
