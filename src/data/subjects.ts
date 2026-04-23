@@ -65,7 +65,7 @@ export const SUBJECTS: Record<SubjectId, SubjectQuiz> = {
   VNR_PT: {
     id: "VNR_PT",
     name: "VNR PT",
-    description: "VNR202 — 200 câu trắc nghiệm (đại học không chuyên)",
+    description: "VNR202 — 150 câu trắc nghiệm cực khó (ôn thi nâng cao)",
     questions: toValidQuestions(vnrPtData as unknown[]),
   },
 };
